@@ -7,8 +7,8 @@ I'm a software engineer moving into security. This repository holds my work from
 | **Target role** | Junior SOC Analyst (L1) |
 | **Based in** | Zenica, Bosnia and Herzegovina. Looking for roles in Austria |
 | **Languages** | Bosnian (native), English (C1), German (learning) |
-| **Progress** | 11 of 14 SOC Level 1 modules done, module 12 up next |
-| **Evidence** | 2 SOC Simulator scenarios with results, 1 malware analysis challenge, 2 EC-Council course certificates |
+| **Progress** | 13 of 14 SOC Level 1 modules done, only the capstone is left |
+| **Evidence** | 2 SOC Simulator scenarios with results, 4 challenge rooms (malware analysis, threat intelligence, and network and host log investigation), 2 EC-Council course certificates |
 
 [LinkedIn](https://www.linkedin.com/in/klobodanovic-adis/) | [Email](mailto:klobodanovic.adis.21@size.ba) | [TryHackMe profile](https://tryhackme.com/p/qdiss) | [Portfolio](https://adiss.dev)
 
@@ -37,6 +37,11 @@ I don't publish flags, answers, or credentials, as TryHackMe asks. The writeups 
 | [Web Shell Detection](./08-web-security-monitoring/web-shell-detection/) | Followed a web shell upload through Apache access logs, auditd, and file system searches |
 | [Linux Threat Detection 2](./10-linux-security-monitoring/linux-threat-detection-2/) | Reconstructed a cryptominer infection (SSH brute force, discovery, persistence, malware transfer) from auth and auditd logs |
 | [Shadow Trace (Challenge)](./11-malware-concepts/shadow-trace/) | Analysed a fake updater binary, extracted its IOCs, and correlated them with EDR alerts to trace the infection |
+| [Invite Only (Challenge)](./12-threat-analysis-tools/invite-only/) | Turned a flagged IP and file hash into threat intelligence by tracing execution parents and dropped files, linking them to a malware family, and tying them to a public campaign report |
+| [Alert Triage With Splunk](./13-siem-triage/alert-triage-with-splunk/) | Triaged three alerts in Splunk (SSH brute force, scheduled task persistence, and a web shell), classified each as a true positive, and escalated with evidence |
+| [Alert Triage With Elastic](./13-siem-triage/alert-triage-with-elastic/) | Reconstructed an attack from ProxyLogon exploitation to a web shell, an RDP logon, a backdoor account, and data archiving by correlating web, Security, Sysmon, and PowerShell logs in Kibana |
+| [ItsyBitsy (Challenge)](./13-siem-triage/itsybitsy/) | Investigated an IDS C2 alert from HTTP connection logs alone and found the infected host, the download binary, the C2 URL, and the accessed file |
+| [Benign (Challenge)](./13-siem-triage/benign/) | Investigated a compromised HR host in Splunk using only process creation logs, and found an imposter account, scheduled task activity, a LOLBin payload download, and the full C2 URL |
 
 ## SOC Simulator Results
 
@@ -54,12 +59,23 @@ I failed my first attempt at Introduction to Phishing because I marked one phish
 - Alert reporting with the Five Ws, escalation to L2, and incident communication
 - Investigation workbooks, identity and asset lookups, and network diagrams
 - SOC metrics (false positive rate, MTTD, MTTA, MTTR) and SLA basics
+- Triaging alerts from the alert details first (host type, user role, IP reputation, and time) and then widening the search without filtering too early
+- Building an attack timeline across web, host, and network logs and listing the open questions for L2 and incident response
 
 **Security tools**
 - EDR: endpoint telemetry, process trees, detection and response actions
-- SIEM: Splunk (log ingestion, SPL searches, timecharts) and Elastic Stack (KQL, Kibana dashboards)
+- SIEM: Splunk (log ingestion, SPL searches with `rex`, `eval`, `stats`, and timecharts) and Elastic Stack (KQL, Kibana Discover, data views, and dashboards)
 - SOAR: orchestration, automation, and playbook design
 - Snort IDS/IPS: operating modes, PCAP investigation, and writing rules
+
+**SIEM log analysis and alert triage**
+- Understanding SIEM benefits (centralisation, correlation, and historical events), log normalisation, and time zone pitfalls
+- Investigating SSH brute force and confirming a successful compromise in Splunk
+- Analysing scheduled task persistence (4698), backdoor accounts (4720 and 4722), and group changes (4732)
+- Detecting brute force tools, web shells, and DDoS in web access logs
+- Correlating Sysmon, Windows Security, PowerShell script block, and web logs in Kibana
+- Investigating an IDS C2 alert from network connection logs and extracting IOCs
+- Investigating a compromised host from Windows process creation logs (4688) in Splunk, using department context to find imposter accounts, scheduled tasks, and LOLBin downloads
 
 **Windows log analysis**
 - Windows event logs: logons (4624/4625), user management events, and process creation
@@ -89,6 +105,13 @@ I failed my first attempt at Introduction to Phishing because I marked one phish
 - Classifying malware by behaviour: ransomware, wipers, stealers, keyloggers, C2, and cryptominers
 - Extracting IOCs (hash, URL, domain) from a suspicious binary and correlating them with EDR alerts
 
+**Threat intelligence**
+- CTI lifecycle (direction, collection, processing, analysis, dissemination, feedback), TLP, STIX/TAXII, and MISP/OpenCTI basics
+- Enriching IOCs by type: file hashes (VirusTotal, MalwareBazaar, sandboxes), IPs (AbuseIPDB, ASN, geolocation, Shodan, Censys), and domains (DNS, WHOIS/RDAP, TLS certificates)
+- Pivoting from a flagged hash or IP through execution parents, dropped files, and related files to a malware family and a public campaign report
+- Spotting typosquatting, IDN homograph attacks, CDN abuse, and VPN/proxy/Tor traffic
+- Mapping findings to MITRE ATT&CK, D3FEND, and the Cyber Kill Chain in triage notes
+
 **Threat frameworks and hunting**
 - Pyramid of Pain, Cyber Kill Chain, and Unified Kill Chain
 - MITRE ATT&CK, CAR, and D3FEND: mapping TTPs, profiling threat groups, planning detections
@@ -115,7 +138,7 @@ I failed my first attempt at Introduction to Phishing because I marked one phish
 
 ## Tools
 
-TryHackMe SOC Simulator, Splunk, Elastic Stack (Kibana), Wireshark, NetworkMiner, Snort, Sysmon, Windows Event Viewer, auditd and ausearch, CyberChef, VirusTotal and other URL/IP reputation tools, a simulated EDR console, Apache/Nginx access logs, and the Linux command line (grep, find, cut). For malware analysis: Remnux, `file`, `strings`, hashing tools, `pecheck`, `pe-tree`, and Hybrid Analysis. I add to this list as I learn new tools.
+TryHackMe SOC Simulator, Splunk, Elastic Stack (Kibana), Wireshark, NetworkMiner, Snort, Sysmon, Windows Event Viewer, auditd and ausearch, CyberChef, VirusTotal and other URL/IP reputation tools, a simulated EDR console, Apache/Nginx/IIS access logs, and the Linux command line (grep, find, cut). For SIEM work: SPL in Splunk and KQL in Kibana. For malware analysis: Remnux, `file`, `strings`, hashing tools, `pecheck`, `pe-tree`, and Hybrid Analysis. For threat intelligence: VirusTotal, MalwareBazaar, AbuseIPDB, BGP.Tools, Shodan, Censys, WHOIS and DNS lookup tools, `crt.sh`, and a self-hosted threat intel search app (TryDetectThis). I add to this list as I learn new tools.
 
 ## Progress - TryHackMe SOC Level 1
 
@@ -261,33 +284,45 @@ Click a module to open it.
 
 </details>
 
-<details open>
-<summary><b>12. Threat Analysis Tools</b> (in progress)</summary>
+<details>
+<summary><b>12. Threat Analysis Tools</b> (completed)</summary>
 
-- [ ] Intro to Cyber Threat Intel
-- [ ] File and Hash Threat Intel
-- [ ] IP and Domain Threat Intel
-- [ ] Invite Only (Challenge)
+- [x] Intro to Cyber Threat Intel
+- [x] File and Hash Threat Intel
+- [x] IP and Domain Threat Intel
+- [x] Invite Only (Challenge)
 
 [Open writeups](./12-threat-analysis-tools/)
 
 </details>
 
+<details>
+<summary><b>13. SIEM Triage for SOC</b> (completed)</summary>
+
+- [x] Log Analysis with SIEM
+- [x] Alert Triage With Splunk
+- [x] Alert Triage With Elastic
+- [x] ItsyBitsy (Challenge)
+- [x] Benign (Challenge)
+
+[Open writeups](./13-siem-triage/)
+
+</details>
+
 Not started yet:
 
-13. SIEM Triage for SOC
 14. SOC Level 1 Capstone Challenges
 
 ## What I'm Working On
 
-I just finished Malware Concepts for SOC. Next come threat analysis tools, SIEM triage, and the capstone. Once I finish the path I plan to go for an entry-level SOC certification.
+I just finished SIEM Triage for SOC. The capstone is the last module of the path. Once I finish it I plan to go for an entry-level SOC certification.
 
 ## Certificates and Additional Training
 
 | Course | Provider | Status |
 |---|---|---|
 | [Hands-on Penetration Testing with Raspberry Pi 5](./additional-training/hands-on-pentesting-raspberry-pi-5/) | EC-Council | Completed, [certificate](https://learn.eccouncil.org/certificate/37d3680c-ef19-4ad5-a797-67fdab54d044) |
-| [ChatGPT for Compliance](./additional-training/chatgpt-for-compliance/) | EC-Council | Completed, [certificate](https://learn.eccouncil.org/certificate/a95a3b97-bd87-4bfa-a077-95a0dada4a0a) |
+| [ChatGPT for Compliance](./additional-training/chatgpt-for-compliance/) | EC-Council | Completed (4.4 hours, Nov 2026), [certificate](https://learn.eccouncil.org/certificate/a95a3b97-bd87-4bfa-a077-95a0dada4a0a) |
 
 ## Repository Structure
 
