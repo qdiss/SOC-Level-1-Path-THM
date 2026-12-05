@@ -352,7 +352,7 @@ I have finished all 14 modules of the TryHackMe SOC Level 1 path, including the 
 
 | Course | Provider | Status |
 |---|---|---|
-| SOC Level 1 learning path (14 modules, 65 hands-on labs) | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-YBGH0ECPKD) |
+| SOC Level 1 learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-YBGH0ECPKD) |
 | Cyber Security 101 learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-YCRPPFTLAI) |
 | Pre Security learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-B7V308QP0O) |
 | [Hands-on Penetration Testing with Raspberry Pi 5](./additional-training/hands-on-pentesting-raspberry-pi-5/) | EC-Council | Completed, [certificate](https://learn.eccouncil.org/certificate/37d3680c-ef19-4ad5-a797-67fdab54d044) |
