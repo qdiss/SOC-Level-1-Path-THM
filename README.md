@@ -323,10 +323,10 @@ Click a module to open it.
 <details>
 <summary><b>14. SOC Level 1 Capstone Challenges</b> (completed)</summary>
 
+- [x] Tempest (Challenge)
 - [x] Boogeyman 1 (Challenge)
 - [x] Boogeyman 2 (Challenge)
 - [x] Boogeyman 3 (Challenge)
-- [x] Tempest (Challenge)
 
 [Open writeups](./14-capstone-challenges/)
 
@@ -339,8 +339,8 @@ I have finished all 14 modules of the TryHackMe SOC Level 1 path, including the 
 **Certifications and learning paths**
 - [ ] TryHackMe Security Analyst Level 1 (SAL1) certification
 - [ ] CompTIA Security+
-- [ ] TryHackMe Junior Penetration Tester path, to understand the attacker side and write better detections - (in progress)
-- [ ] Cisco Networking Academy 
+- [ ] TryHackMe Junior Penetration Tester path, to understand the attacker side and write better detections
+- [ ] Cisco Networking Academy
 
 **Hands-on SOC practice**
 - [ ] Keep improving SOC skills with SOC Simulator scenarios, new rooms, and other blue team platforms
@@ -356,7 +356,7 @@ I have finished all 14 modules of the TryHackMe SOC Level 1 path, including the 
 | Cyber Security 101 learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-YCRPPFTLAI) |
 | Pre Security learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-B7V308QP0O) |
 | [Hands-on Penetration Testing with Raspberry Pi 5](./additional-training/hands-on-pentesting-raspberry-pi-5/) | EC-Council | Completed, [certificate](https://learn.eccouncil.org/certificate/37d3680c-ef19-4ad5-a797-67fdab54d044) |
-| [ChatGPT for Compliance](./additional-training/chatgpt-for-compliance/) | EC-Council | Completed (4.4 hours, Nov 2026), [certificate](https://learn.eccouncil.org/certificate/a95a3b97-bd87-4bfa-a077-95a0dada4a0a) |
+| [ChatGPT for Compliance](./additional-training/chatgpt-for-compliance/) | EC-Council | Completed, [certificate](https://learn.eccouncil.org/certificate/a95a3b97-bd87-4bfa-a077-95a0dada4a0a) |
 
 ## Repository Structure
 
