@@ -7,14 +7,14 @@ I'm a software engineer moving into security. This repository holds my work from
 | **Target role** | Junior SOC Analyst (L1) |
 | **Based in** | Zenica, Bosnia and Herzegovina. Looking for roles in Austria |
 | **Languages** | Bosnian (native), English (C1), German (learning) |
-| **Progress** | 13 of 14 SOC Level 1 modules done, only the capstone is left |
-| **Evidence** | 2 SOC Simulator scenarios with results, 4 challenge rooms (malware analysis, threat intelligence, and network and host log investigation), 2 EC-Council course certificates |
+| **Progress** | SOC Level 1 path completed on 5 December 2026 (14 modules, 65 hands-on labs), certificate issued |
+| **Evidence** | 2 SOC Simulator scenarios with results, 8 challenge rooms (malware analysis, threat intelligence, SIEM investigations, and full attack chain incident response), 3 TryHackMe learning path certificates (Pre Security, Cyber Security 101, and SOC Level 1), 2 EC-Council course certificates |
 
-[LinkedIn](https://www.linkedin.com/in/klobodanovic-adis/) | [Email](mailto:klobodanovic.adis.21@size.ba) | [TryHackMe profile](https://tryhackme.com/p/qdiss) | [Portfolio](https://adiss.dev)
+[LinkedIn](https://www.linkedin.com/in/klobodanovic-adis/) | [Email](mailto:klobodanovic.adis.21@size.ba) | [TryHackMe profile](https://tryhackme.com/p/qdiss) | [SOC Level 1 Learning Path Certificate](https://tryhackme.com/certificate/THM-YBGH0ECPKD)
 
 ## About Me
 
-My background is in software engineering. I'm training for a SOC analyst role through TryHackMe, EC-Council courses, and Cisco Networking Academy. Working with Linux, logs, and scripting before this helps a lot with log analysis and investigations, and this repo is where I show how I use it.
+My background is in software engineering. I'm training for a SOC analyst role through TryHackMe (Pre Security, Cyber Security 101, and SOC Level 1 paths completed), EC-Council courses, and Cisco Networking Academy. Working with Linux, logs, and scripting before this helps a lot with log analysis and investigations, and this repo is where I show how I use it.
 
 ## How This Repository Works
 
@@ -32,9 +32,9 @@ I don't publish flags, answers, or credentials, as TryHackMe asks. The writeups 
 | Writeup | What I did |
 |---|---|
 | [Phishing Unfolding (SOC Simulator)](./05-phishing-analysis/phishing-unfolding/) | Triaged 35 live alerts in Splunk while a phishing attack played out, found every true positive, and wrote case reports using the Five Ws |
-| [MITM Detection](./07-network-security-monitoring/mitm-detection/) | Rebuilt a chained attack (ARP spoofing, DNS spoofing, SSL stripping) from a packet capture and wrote up the timeline |
+| [MITM Detection](./07-network-security-monitoring/man-in-the-middle-detection/) | Rebuilt a chained attack (ARP spoofing, DNS spoofing, SSL stripping) from a packet capture and wrote up the timeline |
 | [Data Exfiltration Detection](./07-network-security-monitoring/data-exfiltration-detection/) | Found data leaving the network over DNS, HTTP, FTP, and ICMP by matching Wireshark captures with Splunk logs |
-| [Web Shell Detection](./08-web-security-monitoring/web-shell-detection/) | Followed a web shell upload through Apache access logs, auditd, and file system searches |
+| [Web Shell Detection](./08-web-security-monitoring/detecting-web-shells/) | Followed a web shell upload through Apache access logs, auditd, and file system searches |
 | [Linux Threat Detection 2](./10-linux-security-monitoring/linux-threat-detection-2/) | Reconstructed a cryptominer infection (SSH brute force, discovery, persistence, malware transfer) from auth and auditd logs |
 | [Shadow Trace (Challenge)](./11-malware-concepts/shadow-trace/) | Analysed a fake updater binary, extracted its IOCs, and correlated them with EDR alerts to trace the infection |
 | [Invite Only (Challenge)](./12-threat-analysis-tools/invite-only/) | Turned a flagged IP and file hash into threat intelligence by tracing execution parents and dropped files, linking them to a malware family, and tying them to a public campaign report |
@@ -42,12 +42,14 @@ I don't publish flags, answers, or credentials, as TryHackMe asks. The writeups 
 | [Alert Triage With Elastic](./13-siem-triage/alert-triage-with-elastic/) | Reconstructed an attack from ProxyLogon exploitation to a web shell, an RDP logon, a backdoor account, and data archiving by correlating web, Security, Sysmon, and PowerShell logs in Kibana |
 | [ItsyBitsy (Challenge)](./13-siem-triage/itsybitsy/) | Investigated an IDS C2 alert from HTTP connection logs alone and found the infected host, the download binary, the C2 URL, and the accessed file |
 | [Benign (Challenge)](./13-siem-triage/benign/) | Investigated a compromised HR host in Splunk using only process creation logs, and found an imposter account, scheduled task activity, a LOLBin payload download, and the full C2 URL |
+| [Boogeyman 3 (Challenge)](./14-capstone-challenges/boogeyman-3/) | Reconstructed a multi-stage intrusion in Kibana, from a phishing disk image through persistence, UAC bypass, credential dumping, and lateral movement to a DCSync attack and ransomware download |
+| [Tempest (Challenge)](./14-capstone-challenges/tempest/) | Rebuilt a full attack chain from Sysmon, Windows Event Logs, and a packet capture: a malicious document, stage 2 payload, C2 traffic, a reverse proxy, privilege escalation, and persistence |
 
 ## SOC Simulator Results
 
 | Scenario | Result | True positive rate | False positive rate | Alerts closed | Mean time to resolve |
 |---|---|---|---|---|---|
-| [Introduction to Phishing](./02-soc-team-internals/introduction-to-phishing/) | Passed on second attempt | 100% | 100% | 4 | about 2 min |
+| [Introduction to Phishing](./02-soc-team-internals/soc-simulator-introduction-to-phishing/) | Passed on second attempt | 100% | 100% | 4 | about 2 min |
 | [Phishing Unfolding](./05-phishing-analysis/phishing-unfolding/) | Passed | 100% | 80% | 35 | about 1 min |
 
 I failed my first attempt at Introduction to Phishing because I marked one phishing email as harmless. In Phishing Unfolding I flagged four harmless alerts as real threats. Both writeups explain what I got wrong and what I changed afterwards.
@@ -105,6 +107,15 @@ I failed my first attempt at Introduction to Phishing because I marked one phish
 - Classifying malware by behaviour: ransomware, wipers, stealers, keyloggers, C2, and cryptominers
 - Extracting IOCs (hash, URL, domain) from a suspicious binary and correlating them with EDR alerts
 
+**Incident response and forensics**
+- Reconstructing full attack chains (initial access, execution, persistence, privilege escalation, credential access, lateral movement, and impact) from endpoint, network, and memory evidence
+- Analysing phishing emails, shortcut files, and Office macros (`olevba`, LNKParse3) and decoding encoded PowerShell payloads
+- Memory forensics with Volatility 3: processes, command lines, network connections, and files from a memory dump
+- Parsing Windows logs with EvtxECmd, Timeline Explorer, and SysmonView, and JSON logs with `jq`
+- Analysing HTTP C2 traffic and exfiltration in packet captures with Wireshark, Tshark, and Brim
+- Spotting UAC bypass, credential dumping, DCSync, reverse proxies, new accounts, and persistence mechanisms
+- Verifying artefact integrity with file hashes before an investigation
+
 **Threat intelligence**
 - CTI lifecycle (direction, collection, processing, analysis, dissemination, feedback), TLP, STIX/TAXII, and MISP/OpenCTI basics
 - Enriching IOCs by type: file hashes (VirusTotal, MalwareBazaar, sandboxes), IPs (AbuseIPDB, ASN, geolocation, Shodan, Censys), and domains (DNS, WHOIS/RDAP, TLS certificates)
@@ -138,7 +149,7 @@ I failed my first attempt at Introduction to Phishing because I marked one phish
 
 ## Tools
 
-TryHackMe SOC Simulator, Splunk, Elastic Stack (Kibana), Wireshark, NetworkMiner, Snort, Sysmon, Windows Event Viewer, auditd and ausearch, CyberChef, VirusTotal and other URL/IP reputation tools, a simulated EDR console, Apache/Nginx/IIS access logs, and the Linux command line (grep, find, cut). For SIEM work: SPL in Splunk and KQL in Kibana. For malware analysis: Remnux, `file`, `strings`, hashing tools, `pecheck`, `pe-tree`, and Hybrid Analysis. For threat intelligence: VirusTotal, MalwareBazaar, AbuseIPDB, BGP.Tools, Shodan, Censys, WHOIS and DNS lookup tools, `crt.sh`, and a self-hosted threat intel search app (TryDetectThis). I add to this list as I learn new tools.
+TryHackMe SOC Simulator, Splunk, Elastic Stack (Kibana), Wireshark, NetworkMiner, Snort, Sysmon, Windows Event Viewer, auditd and ausearch, CyberChef, VirusTotal and other URL/IP reputation tools, a simulated EDR console, Apache/Nginx/IIS access logs, and the Linux command line (grep, find, cut). For SIEM work: SPL in Splunk and KQL in Kibana. For malware analysis: Remnux, `file`, `strings`, hashing tools, `pecheck`, `pe-tree`, and Hybrid Analysis. For incident response: Volatility 3, `olevba`, LNKParse3, `jq`, EvtxECmd, Timeline Explorer, SysmonView, Brim, and Tshark. For threat intelligence: VirusTotal, MalwareBazaar, AbuseIPDB, BGP.Tools, Shodan, Censys, WHOIS and DNS lookup tools, `crt.sh`, and a self-hosted threat intel search app (TryDetectThis). I add to this list as I learn new tools.
 
 ## Progress - TryHackMe SOC Level 1
 
@@ -309,18 +320,41 @@ Click a module to open it.
 
 </details>
 
-Not started yet:
+<details>
+<summary><b>14. SOC Level 1 Capstone Challenges</b> (completed)</summary>
 
-14. SOC Level 1 Capstone Challenges
+- [x] Boogeyman 1 (Challenge)
+- [x] Boogeyman 2 (Challenge)
+- [x] Boogeyman 3 (Challenge)
+- [x] Tempest (Challenge)
 
-## What I'm Working On
+[Open writeups](./14-capstone-challenges/)
 
-I just finished SIEM Triage for SOC. The capstone is the last module of the path. Once I finish it I plan to go for an entry-level SOC certification.
+</details>
+
+## What's Next
+
+I have finished all 14 modules of the TryHackMe SOC Level 1 path, including the capstone challenges, and earned the SOC Level 1 certificate. This is my plan from here:
+
+**Certifications and learning paths**
+- [ ] TryHackMe Security Analyst Level 1 (SAL1) certification
+- [ ] CompTIA Security+
+- [ ] TryHackMe Junior Penetration Tester path, to understand the attacker side and write better detections - (in progress)
+- [ ] Cisco Networking Academy 
+
+**Hands-on SOC practice**
+- [ ] Keep improving SOC skills with SOC Simulator scenarios, new rooms, and other blue team platforms
+- [ ] Build a home lab (a SIEM such as Splunk, Elastic, or Wazuh with Windows and Linux hosts) and document the detections I write
+- [ ] Learn detection engineering basics: Sigma and YARA rules mapped to MITRE ATT&CK
+- [ ] Use my software engineering background to automate SOC tasks with Python (log parsing, IOC enrichment)
 
 ## Certificates and Additional Training
 
 | Course | Provider | Status |
 |---|---|---|
+| SOC Level 1 learning path (14 modules, 65 hands-on labs) | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-YBGH0ECPKD) |
+| Cyber Security 101 learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-YCRPPFTLAI) |
+| Pre Security learning path | TryHackMe | Completed, [certificate](https://tryhackme.com/certificate/THM-B7V308QP0O) |
 | [Hands-on Penetration Testing with Raspberry Pi 5](./additional-training/hands-on-pentesting-raspberry-pi-5/) | EC-Council | Completed, [certificate](https://learn.eccouncil.org/certificate/37d3680c-ef19-4ad5-a797-67fdab54d044) |
 | [ChatGPT for Compliance](./additional-training/chatgpt-for-compliance/) | EC-Council | Completed (4.4 hours, Nov 2026), [certificate](https://learn.eccouncil.org/certificate/a95a3b97-bd87-4bfa-a077-95a0dada4a0a) |
 
